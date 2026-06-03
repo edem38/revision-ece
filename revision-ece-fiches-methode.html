@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Révisions ECE · Fiches de méthode Physique-Chimie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15233a;
+    --ink-soft:#42536b;
+    --paper:#fbf8f1;
+    --grid:rgba(21,35,58,.045);
+    --blue:#2f6fd6;
+    --blue-soft:#dce9fb;
+    --red:#e0413a;
+    --red-soft:#fbe0de;
+    --amber:#f4b53a;
+    --amber-soft:#fdf0cd;
+    --green:#2faa6a;
+    --green-soft:#d8f1e3;
+    --line:rgba(21,35,58,.12);
+    --shadow:0 18px 40px -22px rgba(21,35,58,.55);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'DM Sans',sans-serif;
+    color:var(--ink);
+    background:
+      linear-gradient(var(--grid) 1px,transparent 1px) 0 0/26px 26px,
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/26px 26px,
+      var(--paper);
+    line-height:1.5;
+    min-height:100vh;
+    padding:0 0 90px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+
+  /* HEADER */
+  header{padding:34px 0 18px;text-align:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--blue);background:var(--blue-soft);
+    padding:5px 13px;border-radius:999px;margin-bottom:14px;
+  }
+  .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+  h1{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:800;font-size:clamp(30px,7vw,46px);
+    line-height:1.02;letter-spacing:-.02em;color:var(--ink);
+  }
+  h1 em{font-style:normal;color:var(--red)}
+  .sub{margin-top:10px;color:var(--ink-soft);font-size:15px;max-width:520px;margin-inline:auto}
+
+  /* TABS */
+  .tabs{
+    display:flex;gap:6px;background:#fff;border:1.5px solid var(--line);
+    border-radius:16px;padding:6px;margin:22px auto 16px;max-width:380px;
+    box-shadow:var(--shadow);
+  }
+  .tab{
+    flex:1;border:0;background:transparent;cursor:pointer;
+    font-family:'DM Sans';font-size:15px;font-weight:600;color:var(--ink-soft);
+    padding:11px 8px;border-radius:11px;transition:.18s;
+  }
+  .tab.active{background:var(--ink);color:#fff}
+
+  /* FILTERS */
+  .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+  .chip{
+    border:1.5px solid var(--line);background:#fff;cursor:pointer;
+    font-family:'DM Sans';font-size:13.5px;font-weight:600;color:var(--ink-soft);
+    padding:8px 16px;border-radius:999px;transition:.16s;
+  }
+  .chip.active{border-color:var(--ink);background:var(--ink);color:#fff}
+  .chip:active{transform:scale(.96)}
+
+  /* FLASHCARDS */
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;color:var(--ink-soft);font-weight:500}
+  .meta b{color:var(--ink)}
+  .scene{perspective:1600px;margin-bottom:18px}
+  .card{
+    position:relative;width:100%;min-height:330px;cursor:pointer;
+    transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.2,.2,1);
+  }
+  .card.flipped{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    border-radius:22px;padding:30px 26px;display:flex;flex-direction:column;
+    border:1.5px solid var(--line);box-shadow:var(--shadow);overflow:auto;
+  }
+  .face.front{background:#fff}
+  .face.back{background:var(--ink);color:var(--paper);transform:rotateY(180deg)}
+  .face.back .tagline{color:var(--amber-soft)}
+  .tagline{
+    font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--blue);margin-bottom:14px;display:flex;align-items:center;gap:8px;
+  }
+  .tagline .dot{padding:2px 9px;border-radius:6px;font-size:10.5px}
+  .c-chi{background:var(--green-soft);color:#1c6e44}
+  .c-phy{background:var(--blue-soft);color:#1d4f9e}
+  .face.back .c-chi,.face.back .c-phy{background:rgba(255,255,255,.14);color:#fff}
+  .q-text{font-family:'Bricolage Grotesque';font-weight:700;font-size:clamp(20px,4.6vw,26px);line-height:1.18;letter-spacing:-.01em}
+  .a-text{font-size:16px;line-height:1.62}
+  .a-text b{color:#fff;font-weight:700}
+  .a-text .hl{background:rgba(244,181,58,.28);padding:1px 5px;border-radius:5px;color:#fff}
+  .a-text ul{margin:8px 0 0;padding-left:18px}
+  .a-text li{margin-bottom:5px}
+  .formula{
+    font-family:'Bricolage Grotesque';font-weight:700;font-size:19px;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+    border-radius:10px;padding:9px 14px;margin-top:14px;display:inline-block;letter-spacing:.01em;
+  }
+  .flip-hint{margin-top:auto;padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;align-items:center;gap:6px}
+  .face.back .flip-hint{color:rgba(251,248,241,.6)}
+
+  /* NAV */
+  .nav{display:flex;gap:10px;align-items:center}
+  .nav button{
+    font-family:'DM Sans';font-weight:600;font-size:15px;cursor:pointer;
+    border:1.5px solid var(--line);background:#fff;color:var(--ink);
+    padding:13px;border-radius:14px;transition:.16s;
+  }
+  .nav .arrow{flex:0 0 56px;display:flex;align-items:center;justify-content:center}
+  .nav .arrow:active{transform:scale(.94)}
+  .nav .arrow:disabled{opacity:.35;cursor:default}
+  .nav .shuffle{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--amber-soft);border-color:transparent;color:#8a5e08}
+
+  /* QUIZ */
+  .qbar{height:7px;background:#fff;border:1.5px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+  .qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .35s}
+  .qcard{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:26px 22px;box-shadow:var(--shadow)}
+  .quiz-q{font-family:'Bricolage Grotesque';font-weight:700;font-size:clamp(19px,4.3vw,24px);line-height:1.22;margin:6px 0 18px;letter-spacing:-.01em}
+  .opt{
+    width:100%;text-align:left;font-family:'DM Sans';font-size:15.5px;font-weight:500;cursor:pointer;
+    border:1.5px solid var(--line);background:#fff;color:var(--ink);
+    padding:14px 16px;border-radius:14px;margin-bottom:10px;transition:.15s;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  .opt:hover:not(:disabled){border-color:var(--blue)}
+  .opt:disabled{cursor:default}
+  .opt.correct{border-color:var(--green);background:var(--green-soft);color:#176b41;font-weight:600}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft);color:#a92722;font-weight:600}
+  .mk{font-weight:800;font-size:17px}
+  .explain{
+    max-height:0;overflow:hidden;opacity:0;transition:.3s;
+    background:var(--blue-soft);border-radius:13px;font-size:14.5px;line-height:1.55;color:#1d3f73;
+  }
+  .explain.show{max-height:340px;opacity:1;padding:14px 16px;margin-top:4px}
+  .explain b{color:var(--ink)}
+  .qfoot{margin-top:16px;display:flex;justify-content:space-between;align-items:center}
+  .qscore{font-size:14px;font-weight:600;color:var(--ink-soft)}
+  .qscore b{color:var(--ink)}
+  .primary{
+    font-family:'DM Sans';font-weight:700;font-size:15px;cursor:pointer;border:0;
+    background:var(--ink);color:#fff;padding:13px 22px;border-radius:14px;transition:.16s;
+  }
+  .primary:active{transform:scale(.97)}
+
+  /* RESULT */
+  .result{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:38px 26px;text-align:center;box-shadow:var(--shadow)}
+  .result .big{font-family:'Bricolage Grotesque';font-weight:800;font-size:64px;line-height:1;letter-spacing:-.02em}
+  .result .lbl{color:var(--ink-soft);margin:6px 0 4px;font-size:15px}
+  .result h2{font-family:'Bricolage Grotesque';font-weight:700;font-size:24px;margin:14px 0 6px}
+  .result p{color:var(--ink-soft);font-size:15px;max-width:420px;margin:0 auto 22px}
+
+  footer{text-align:center;color:var(--ink-soft);font-size:12.5px;margin-top:34px;line-height:1.6}
+  footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">Bac · Épreuve pratique</span>
+    <h1>Fiches de méthode <em>ECE</em></h1>
+    <p class="sub">17 protocoles de physique-chimie en flashcards et quiz. Touche une carte pour la retourner.</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-mode="cards">🃏 Flashcards</button>
+    <button class="tab" data-mode="quiz">✏️ Quiz QCM</button>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="chip active" data-cat="all">Tout</button>
+    <button class="chip" data-cat="chi">🧪 Chimie</button>
+    <button class="chip" data-cat="phy">⚛️ Physique</button>
+  </div>
+
+  <!-- CARDS VIEW -->
+  <section id="cards-view">
+    <div class="meta"><span>Carte <b id="cpos">1</b> / <b id="ctot">1</b></span><span id="ctheme"></span></div>
+    <div class="scene"><div class="card" id="card" onclick="flip()"></div></div>
+    <div class="nav">
+      <button class="arrow" id="prev" onclick="prevCard()">←</button>
+      <button class="shuffle" onclick="shuffleCards()">🔀 Mélanger</button>
+      <button class="arrow" id="next" onclick="nextCard()">→</button>
+    </div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="quiz-view" style="display:none">
+    <div class="qbar"><i id="qbar" style="width:0%"></i></div>
+    <div class="meta"><span>Question <b id="qpos">1</b> / <b id="qtot">1</b></span><span class="qscore">Score <b id="qsc">0</b></span></div>
+    <div id="quiz-body"></div>
+  </section>
+
+  <footer>
+    Conçu pour réviser les protocoles ECE.<br>
+    Fiches d'origine : <b>@kevinsaindou</b> · outil de révision interactif.
+  </footer>
+</div>
+
+<script>
+/* ============================ DONNÉES ============================ */
+const CARDS = [
+  // ---------- DISSOLUTION (Fiche 1) ----------
+  {cat:'chi',theme:'Dissolution',q:"Quand fait-on une dissolution ?",a:"Quand on a une <b>espèce chimique solide</b> et qu'on veut une solution de <span class='hl'>concentration et volume donnés</span>. On part du solide, pas d'une solution déjà liquide."},
+  {cat:'chi',theme:'Dissolution',q:"Quelles formules pour calculer la masse de soluté à peser ?",a:"D'abord la quantité de matière, puis la masse.",f:"n = C × V&nbsp;&nbsp;puis&nbsp;&nbsp;m = n × M"},
+  {cat:'chi',theme:'Dissolution',q:"Quelle verrerie pour une dissolution précise ?",a:"<ul><li>Balance + coupelle de pesée + spatule</li><li><b>Fiole jaugée</b> + bouchon (volume précis)</li><li>Entonnoir, eau distillée</li></ul>Jamais un bécher pour fixer le volume final."},
+  {cat:'chi',theme:'Dissolution',q:"Quelles sont les 2 erreurs fréquentes en dissolution ?",a:"<ul><li>Remplir la fiole <b>jusqu'au trait avant</b> d'avoir dissous le soluté</li><li>Utiliser un <b>bécher à la place de la fiole</b> jaugée</li></ul>"},
+  {cat:'chi',theme:'Dissolution',q:"Que regarde l'examinateur sur une dissolution ?",a:"<ul><li>Balance <b>tarée</b></li><li><span class='hl'>Rinçage</span> de la coupelle et de l'entonnoir dans la fiole</li><li>L'agitation</li><li>Ajustement précis au <b>trait de jauge</b> (bas du ménisque)</li></ul>"},
+
+  // ---------- DILUTION (Fiche 2) ----------
+  {cat:'chi',theme:'Dilution',q:"Quand fait-on une dilution ?",a:"Quand on part d'une <b>solution aqueuse</b> existante et qu'on veut <span class='hl'>diminuer sa concentration</span> (la diluer)."},
+  {cat:'chi',theme:'Dilution',q:"Comment calcule-t-on le volume à prélever en dilution ?",a:"On calcule d'abord le facteur de dilution, puis le volume de solution mère à prélever à la pipette jaugée.",f:"f = Cᵢ / C_f&nbsp;&nbsp;puis&nbsp;&nbsp;V_prélèv = V_finale / f"},
+  {cat:'chi',theme:'Dilution',q:"Comment prépare-t-on la pipette jaugée pour une dilution ?",a:"On la <b>rince à l'eau distillée</b> puis <b>avec la solution</b> à prélever. On prélève toujours <span class='hl'>dans un bécher</span>, jamais directement dans le flacon de départ."},
+  {cat:'chi',theme:'Dilution',q:"Erreurs fréquentes en dilution ?",a:"<ul><li>Prélever directement dans le flacon de départ</li><li>Utiliser un bécher au lieu d'une fiole jaugée pour la solution finale</li></ul>"},
+
+  // ---------- DOSAGE PAR TITRAGE (Fiche 4) ----------
+  {cat:'chi',theme:'Titrage',q:"Quand fait-on un dosage par titrage ?",a:"Quand on a une solution de <b>concentration inconnue</b> à déterminer <span class='hl'>et</span> un réactif titrant qui réagit <b>totalement et rapidement</b> avec elle."},
+  {cat:'chi',theme:'Titrage',q:"Comment prépare-t-on la burette graduée ?",a:"<ul><li>Rincer à l'eau distillée, vider</li><li>Rincer <b>avec la solution titrante</b>, vider</li><li>Remplir au-delà du zéro</li><li>Ajuster le <b>bas du ménisque</b> sur le zéro</li><li><span class='hl'>Vérifier l'absence de bulle d'air</span> dans le bec</li></ul>"},
+  {cat:'chi',theme:'Titrage',q:"Que met-on dans l'erlenmeyer/bécher à titrer selon le type de titrage ?",a:"<ul><li><b>Colorimétrique</b> : un papier blanc sous le bécher</li><li><b>pH-métrique / conductimétrique</b> : la sonde correspondante</li></ul>Bécher sur agitateur magnétique + barreau aimanté."},
+  {cat:'chi',theme:'Titrage',q:"Relation à l'équivalence d'un titrage ?",a:"À l'équivalence, les réactifs sont dans les proportions stœchiométriques.",f:"n₀(A)/a = n_E(B)/b"},
+
+  // ---------- TITRAGE pH-MÉTRIQUE ----------
+  {cat:'chi',theme:'Titrage pH-métrique',q:"Comment verse-t-on la solution titrante en titrage pH-métrique ?",a:"<b>mL par mL</b> au début, puis <b>0,2 mL par 0,2 mL</b> quand le pH varie rapidement (au saut). On note V et pH au fur et à mesure."},
+  {cat:'chi',theme:'Titrage pH-métrique',q:"Comment détermine-t-on le volume équivalent sur la courbe pH = f(V) ?",a:"Par la <b>méthode des tangentes</b> ou par la <span class='hl'>courbe dérivée</span> dpH/dV (le pic de la dérivée donne V_E)."},
+  {cat:'chi',theme:'Titrage pH-métrique',q:"Erreurs à éviter avec la sonde pH-métrique ?",a:"<ul><li>Sonde <b>pas complètement immergée</b> (la tête doit baigner)</li><li>Sonde <b>en contact avec le barreau</b> aimanté → la mettre sur le côté, légèrement surélevée</li></ul>"},
+
+  // ---------- SUIVI CINÉTIQUE (Fiche 5) ----------
+  {cat:'chi',theme:'Cinétique',q:"Objectif d'un suivi cinétique ?",a:"Déterminer si la réaction est <b>d'ordre 1</b> ou non, et/ou étudier les <span class='hl'>facteurs cinétiques</span> (température, concentration, catalyseur)."},
+  {cat:'chi',theme:'Cinétique',q:"Quels appareils pour suivre une grandeur au cours du temps ?",a:"Selon la grandeur : <b>spectrophotomètre</b> (absorbance), <b>conductimètre</b> (conductivité), <b>éprouvette graduée</b> (volume de gaz). Et toujours un <span class='hl'>chronomètre</span>."},
+  {cat:'chi',theme:'Cinétique',q:"Loi caractéristique d'une réaction d'ordre 1 ?",a:"La concentration décroît de façon exponentielle, et le temps de demi-réaction est <span class='hl'>indépendant de [A]₀</span>.",f:"[A](t) = [A]₀ × e^(−k·t)"},
+  {cat:'chi',theme:'Cinétique',q:"Comment lit-on le temps de demi-réaction t½ graphiquement ?",a:"On prend la <b>valeur max</b> de la grandeur, on en prend la <b>moitié</b>, et on lit le temps correspondant en abscisse."},
+
+  // ---------- PILE ÉLECTROCHIMIQUE (Fiche 6) ----------
+  {cat:'chi',theme:'Pile électrochimique',q:"De quoi est composée une demi-pile ?",a:"D'une <b>électrode de métal M</b> plongée dans une <b>solution aqueuse contenant l'ion</b> correspondant (Mⁿ⁺). Si le couple n'a pas de solide, on utilise une électrode <span class='hl'>inerte</span> (graphite)."},
+  {cat:'chi',theme:'Pile électrochimique',q:"Quel élément relie les deux demi-piles, et que se passe-t-il sans lui ?",a:"Le <b>pont salin</b>. Sans pont salin, le <span class='hl'>circuit est ouvert</span> : la pile ne débite pas."},
+  {cat:'chi',theme:'Pile électrochimique',q:"À quoi sert la mesure de la tension à vide ?",a:"À déterminer la <b>cathode</b>, l'<b>anode</b>, le sens du courant et des électrons. Si U mesurée est <b>positive</b> → l'anode (−) est sur le COM ; si <b>négative</b> → la cathode (+) est sur le COM."},
+
+  // ---------- SYNTHÈSE / TRANSFORMATION (Fiche 8) ----------
+  {cat:'chi',theme:'Synthèse',q:"Quelles sont les 4 étapes d'une synthèse ?",a:"<b>Transformation → Extraction → Purification → Analyse.</b> On ne fait pas tout (la purification est souvent trop longue)."},
+  {cat:'chi',theme:'Synthèse (reflux)',q:"Pourquoi un chauffage à reflux ?",a:"La <b>température</b> est un <span class='hl'>facteur cinétique</span> : on accélère la réaction. Le réfrigérant à eau évite toute <b>perte de matière</b> (les vapeurs se condensent et retombent)."},
+  {cat:'chi',theme:'Synthèse (reflux)',q:"Dans quel sens circule l'eau du réfrigérant ?",a:"L'eau doit <b>entrer par le bas</b> et sortir par le haut, pour remplir tout le réfrigérant. Sinon les vapeurs s'échappent."},
+  {cat:'chi',theme:'Synthèse (reflux)',q:"4 erreurs à ne pas commettre en montage à reflux ?",a:"<ul><li>Mauvaise verrerie (pipette jaugée si valeur précise)</li><li>Oublier la <b>pierre ponce</b> → ébullition incontrôlée</li><li><b>Boucher le haut</b> du réfrigérant → surpression / explosion</li><li>Montage incliné → il doit être <span class='hl'>vertical</span></li></ul>"},
+
+  // ---------- EXTRACTION LIQUIDE-LIQUIDE ----------
+  {cat:'chi',theme:'Extraction liquide-liquide',q:"Comment choisir le solvant extracteur ?",a:"<ul><li>L'espèce à extraire y est <b>plus soluble</b></li><li>Il est <b>non miscible</b> au solvant de départ</li><li>Il présente un <span class='hl'>danger minimal</span> pour la santé et l'environnement</li></ul>"},
+  {cat:'chi',theme:'Extraction liquide-liquide',q:"Pourquoi et comment dégaze-t-on l'ampoule à décanter ?",a:"Pour éviter la surpression (le bouchon peut sauter et projeter les liquides). On ouvre le robinet en <b>visant la fenêtre ou le mur</b>, jamais vers soi ou l'examinateur."},
+  {cat:'chi',theme:'Extraction liquide-liquide',q:"Comment savoir si la phase organique est en haut ou en bas ?",a:"On regarde la <b>densité</b> : si <b>d &lt; 1</b>, la phase organique est <span class='hl'>en haut</span> ; sinon elle est en bas. Et on ne jette aucune phase avant la fin du TP."},
+
+  // ---------- EXTRACTION / FILTRATION BUCHNER ----------
+  {cat:'chi',theme:'Filtration Buchner',q:"Filtration Buchner ou extraction liquide-liquide ?",a:"<ul><li>Espèce à l'état <b>solide</b> → filtration <b>Buchner</b></li><li>Espèce à l'état <b>liquide</b> → extraction <b>liquide-liquide</b></li></ul>"},
+  {cat:'chi',theme:'Filtration Buchner',q:"Erreurs fréquentes en filtration Buchner ?",a:"<ul><li>Oublier le <b>joint</b> sous l'entonnoir (nécessaire pour faire le vide)</li><li>Oublier d'<b>humidifier le papier filtre</b> → le solide passe sous le papier</li></ul>Penser à <span class='hl'>casser le vide</span> à la fin."},
+
+  // ---------- PURIFICATION / ANALYSE ----------
+  {cat:'chi',theme:'Purification',q:"Comment purifie-t-on une espèce solide ?",a:"Par <b>recristallisation</b>. (Pour un liquide : séchage et distillation.)"},
+  {cat:'chi',theme:'Analyse',q:"Méthodes qualitatives vs quantitative en analyse ?",a:"<ul><li><b>Qualitatives</b> : Chromatographie sur couche mince (CCM), Banc Kofler</li><li><b>Quantitative</b> : Titrage</li></ul>"},
+  {cat:'chi',theme:'CCM',q:"Règles d'or de la CCM ?",a:"<ul><li>Ligne de dépôt tracée <b>sans appuyer</b></li><li>L'éluant doit être <b>sous</b> la ligne de dépôt</li><li>Attendre que l'éluant monte à ~1 cm du haut, puis tracer le <b>front de solvant</b></li></ul>"},
+  {cat:'chi',theme:'CCM',q:"Comment lit-on une CCM ?",a:"<b>Lecture verticale</b> : 1 tache = corps pur, 2 taches = mélange. <b>Lecture horizontale</b> : taches alignées = <span class='hl'>même espèce chimique</span>. Révéler sous UV si nécessaire."},
+  {cat:'chi',theme:'Banc Kofler',q:"Comment utilise-t-on le banc Kofler ?",a:"On pose le solide sur la <b>partie froide</b> et on le pousse doucement vers la <b>partie chaude</b>. La température lue à la ligne solide/liquide est la <span class='hl'>température de fusion</span>. Nettoyer le banc après."},
+
+  // ---------- DOSAGE PAR ÉTALONNAGE ----------
+  {cat:'chi',theme:'Étalonnage spectro',q:"Quelle grandeur et quelle loi pour le dosage spectrophotométrique ?",a:"On mesure l'<b>absorbance A</b> (sans unité) avec un spectrophotomètre. Modélisation par la <span class='hl'>loi de Beer-Lambert</span>."},
+  {cat:'chi',theme:'Étalonnage spectro',q:"Réglage du spectrophotomètre, dans l'ordre ?",a:"<ul><li>Choisir la <b>longueur d'onde λ_max</b> (absorbance maximale)</li><li>Faire le <b>blanc</b> (solvant seul) pour calibrer</li><li>Toujours utiliser la <span class='hl'>même cuve</span>, remplie aux 3/4, dans le bon sens, sans doigts sur la partie claire</li></ul>"},
+  {cat:'chi',theme:'Étalonnage conducti',q:"Grandeur, loi et précautions du dosage conductimétrique ?",a:"Grandeur : <b>conductivité σ</b> (mS/cm). Loi de <b>Kohlrausch</b>. Rincer la sonde à l'eau distillée à chaque mesure, <span class='hl'>agitation douce</span>, attendre la stabilisation de la valeur."},
+
+  // ============ PHYSIQUE ============
+  // ---------- CIRCUIT RC (Fiche 14) ----------
+  {cat:'phy',theme:'Circuit RC',q:"Où branche-t-on le voltmètre dans un circuit RC ?",a:"<b>En dérivation</b>, <span class='hl'>aux bornes du condensateur</span> (attention au calibre et aux bornes). Il peut être remplacé par la console d'acquisition."},
+  {cat:'phy',theme:'Circuit RC',q:"Expression de la constante de temps τ ?",a:"Le produit de la résistance par la capacité.",f:"τ = R × C"},
+  {cat:'phy',theme:'Circuit RC',q:"Équations de charge et de décharge du condensateur ?",a:"En charge, la tension croît vers E ; en décharge, elle décroît vers 0.",f:"Charge : u_C = E(1 − e^(−t/RC))<br>Décharge : u_C = E·e^(−t/RC)"},
+  {cat:'phy',theme:'Circuit RC',q:"Comment déterminer τ graphiquement ?",a:"<ul><li>Lire le temps à <b>0,63·E</b> (charge) ou <b>0,37·E</b> (décharge)</li><li>Tracer la <b>tangente à l'origine</b></li><li>Ou modéliser la courbe avec le logiciel</li></ul>"},
+
+  // ---------- LUNETTE ASTRONOMIQUE (Fiche 13) ----------
+  {cat:'phy',theme:'Lunette astronomique',q:"Comment crée-t-on un « objet à l'infini » sur le banc d'optique ?",a:"En plaçant l'objet lumineux au <b>foyer objet</b> de la lentille convergente : la distance objet-lentille = <span class='hl'>distance focale</span> de la lentille."},
+  {cat:'phy',theme:'Lunette astronomique',q:"Condition de réglage objectif/oculaire (système afocal) ?",a:"Le <b>foyer image de l'objectif</b> doit être confondu avec le <b>foyer objet de l'oculaire</b>.",f:"L = f'_objectif + f'_oculaire"},
+  {cat:'phy',theme:'Lunette astronomique',q:"Comment modélise-t-on l'œil en bout de lunette ?",a:"Une lentille (le <b>cristallin</b>) + un écran (la <b>rétine</b>) placé sur le <span class='hl'>foyer image</span> du cristallin (distance cristallin-rétine = distance focale)."},
+
+  // ---------- ACOUSTIQUE (Fiche 16) ----------
+  {cat:'phy',theme:'Acoustique',q:"De quoi dépend le niveau d'intensité sonore mesuré ?",a:"De la <b>source</b> et du <b>récepteur</b> (et de la distance). Émetteur = haut-parleur, récepteur = <b>sonomètre</b>."},
+  {cat:'phy',theme:'Acoustique',q:"Règle d'or pour étudier l'atténuation phonique d'un matériau ?",a:"<span class='hl'>Ne jamais changer les positions</span> de l'émetteur et du sonomètre. On ne change que le matériau (nature, épaisseur, présence)."},
+
+  // ---------- EFFET DOPPLER (Fiche 17) ----------
+  {cat:'phy',theme:'Effet Doppler',q:"Comment exploite-t-on un enregistrement sonore pour l'effet Doppler ?",a:"On sélectionne la partie où le véhicule <b>se rapproche</b> puis celle où il <b>s'éloigne</b>, on trace l'<b>analyse spectrale</b> de chacune et on relève la <span class='hl'>fréquence du premier pic</span>."},
+  {cat:'phy',theme:'Effet Doppler',q:"Que déduit-on des deux fréquences mesurées ?",a:"À l'aide des formules fournies et des fréquences (rapprochement / éloignement), on en déduit la <b>vitesse du véhicule</b>."},
+
+  // ---------- MÉCANIQUE DES FLUIDES (Fiche 19) ----------
+  {cat:'phy',theme:'Boyle-Mariotte',q:"Comment teste-t-on la loi de Boyle-Mariotte ?",a:"On fait varier le volume d'une <b>seringue</b> (pressiomètre à l'embout), on lit la pression, et on trace <b>p = f(1/V)</b> → une droite.",f:"p × V = constante"},
+  {cat:'phy',theme:'Poussée d\'Archimède',q:"Comment mesure-t-on la poussée d'Archimède ?",a:"On mesure le poids P (dynamomètre), puis le <b>poids apparent P'</b> de l'objet totalement immergé (sans toucher les parois).",f:"F_A = P − P'"},
+  {cat:'phy',theme:'Débit volumique',q:"Comment mesure-t-on un débit volumique ?",a:"On fait écouler le fluide pendant une <b>durée précise</b> et on récupère l'eau, puis on divise le volume par la durée. Attention : <span class='hl'>volume en m³</span>."},
+  {cat:'phy',theme:'Viscosité',q:"Comment détermine-t-on la vitesse limite d'une bille dans un fluide ?",a:"On choisit 2 repères où la vitesse est constante (le 1ᵉʳ à 5-10 cm du haut), on lâche la bille <b>sans vitesse initiale</b>, on chronomètre entre les repères.",f:"v = d / Δt"},
+
+  // ---------- CALORIMÉTRIE (Fiche 18) ----------
+  {cat:'phy',theme:'Calorimétrie',q:"Quels sont les éléments d'un calorimètre ?",a:"Une enceinte isolante (<b>calorimètre</b>), un <b>couvercle</b>, un <b>agitateur</b> et un <b>thermomètre</b>."},
+  {cat:'phy',theme:'Calorimétrie',q:"Quelles sont les étapes clés d'une calorimétrie ?",a:"<ul><li>Peser une masse d'eau, mesurer sa température T₁</li><li>Mesurer T₂ et la masse du solide/liquide à introduire</li><li>L'introduire <b>rapidement</b> (éviter les échanges avec l'air) et refermer</li><li>Suivre T = f(t), noter la <span class='hl'>température finale</span> stable</li></ul>"}
+];
+
+const QUIZ = [
+  {cat:'chi',q:"Quelle relation donne la quantité de matière de soluté lors d'une dissolution ?",o:["n = C × V","n = m × M","n = C / V","n = V / C"],c:0,e:"<b>n = C × V</b> (concentration × volume de solution). On passe ensuite à la masse avec m = n × M."},
+  {cat:'chi',q:"Pour fixer le volume final d'une solution, on utilise…",o:["un bécher gradué","une éprouvette","une fiole jaugée","un erlenmeyer"],c:2,e:"La <b>fiole jaugée</b> donne un volume précis. Le bécher est une erreur classique sanctionnée."},
+  {cat:'chi',q:"En dilution, le volume de solution mère à prélever vaut :",o:["V_finale × f","V_finale / f","f / V_finale","V_finale + f"],c:1,e:"<b>V_prélèvement = V_finale / f</b>, avec f = Cᵢ / C_f le facteur de dilution."},
+  {cat:'chi',q:"Avant de prélever la solution mère, la pipette jaugée doit être :",o:["rincée à l'eau distillée seulement","rincée à l'eau distillée puis avec la solution","séchée à l'air chaud","rincée à l'acétone"],c:1,e:"Eau distillée <b>puis</b> la solution à prélever, pour ne pas modifier sa concentration."},
+  {cat:'chi',q:"Dans un titrage, la solution titrante se place dans :",o:["l'erlenmeyer","la burette graduée","la fiole jaugée","le bécher sur l'agitateur"],c:1,e:"La <b>burette</b> contient la solution titrante (concentration connue). La solution à titrer va dans l'erlenmeyer/bécher."},
+  {cat:'chi',q:"Avant de commencer un titrage, il faut absolument vérifier :",o:["la couleur de la solution","l'absence de bulle d'air dans le bec de la burette","la température du bécher","le volume de l'erlenmeyer"],c:1,e:"Une <b>bulle d'air</b> dans le bec fausse le volume versé. On ajuste aussi le bas du ménisque sur le zéro."},
+  {cat:'chi',q:"Relation à l'équivalence d'un titrage de aA + bB :",o:["n₀(A) = n_E(B)","n₀(A)/a = n_E(B)/b","a·n₀(A) = b·n_E(B)","n₀(A)·a = n_E(B)·b"],c:1,e:"À l'équivalence : <b>n₀(A)/a = n_E(B)/b</b> (proportions stœchiométriques)."},
+  {cat:'chi',q:"En titrage pH-métrique, près du saut de pH on verse :",o:["mL par mL","de plus en plus vite","0,2 mL par 0,2 mL","tout d'un coup"],c:2,e:"On ralentit à <b>0,2 mL par 0,2 mL</b> au voisinage du saut pour bien le repérer."},
+  {cat:'chi',q:"Pour repérer le volume équivalent sur pH = f(V), on utilise :",o:["la loi de Beer-Lambert","la méthode des tangentes ou la dérivée","la loi de Kohlrausch","le pH initial"],c:1,e:"<b>Méthode des tangentes</b> ou <b>courbe dérivée</b> dpH/dV (pic = V_E)."},
+  {cat:'chi',q:"La sonde pH-métrique et le barreau aimanté doivent :",o:["être en contact","ne pas être en contact","être au centre du bécher","être hors de la solution"],c:1,e:"<b>Pas de contact</b> : on place la sonde sur le côté, légèrement surélevée, et complètement immergée."},
+  {cat:'chi',q:"Une réaction d'ordre 1 par rapport à A vérifie :",o:["[A](t) = [A]₀ − kt","[A](t) = [A]₀ × e^(−kt)","[A](t) = kt²","[A](t) = [A]₀ / t"],c:1,e:"Décroissance <b>exponentielle</b>, et t½ indépendant de [A]₀."},
+  {cat:'chi',q:"Le temps de demi-réaction t½ d'une réaction d'ordre 1 :",o:["double si on double [A]₀","dépend de [A]₀","est indépendant de [A]₀","est nul"],c:2,e:"C'est LA signature de l'ordre 1 : <b>t½ indépendant de la concentration initiale</b>."},
+  {cat:'chi',q:"Pour suivre une cinétique par mesure d'un volume de gaz, on utilise :",o:["un conductimètre","une éprouvette graduée","un spectrophotomètre","un pH-mètre"],c:1,e:"Le <b>volume de gaz</b> se suit à l'éprouvette graduée. Spectro = absorbance, conductimètre = conductivité."},
+  {cat:'chi',q:"Une demi-pile est constituée :",o:["d'un pont salin et d'un voltmètre","d'une électrode de métal M et d'une solution de ses ions","de deux électrodes différentes","d'eau distillée et d'une électrode"],c:1,e:"Électrode de métal M + solution contenant l'ion Mⁿ⁺. Sans solide : électrode inerte (graphite)."},
+  {cat:'chi',q:"Si on oublie le pont salin d'une pile :",o:["la tension double","le circuit est ouvert, la pile ne débite pas","la pile chauffe","rien ne change"],c:1,e:"Le pont salin ferme le circuit. Sans lui, <b>circuit ouvert</b>."},
+  {cat:'chi',q:"Tension à vide mesurée positive : sur le COM est branchée…",o:["la cathode +","l'anode −","une électrode de graphite","la borne du pont salin"],c:1,e:"U &gt; 0 → l'<b>anode (−)</b> est sur le COM. U &lt; 0 → la cathode (+) est sur le COM."},
+  {cat:'chi',q:"L'ordre correct des étapes d'une synthèse est :",o:["Analyse → Extraction → Transformation → Purification","Transformation → Extraction → Purification → Analyse","Extraction → Transformation → Analyse → Purification","Purification → Transformation → Extraction → Analyse"],c:1,e:"<b>Transformation → Extraction → Purification → Analyse.</b>"},
+  {cat:'chi',q:"Pourquoi chauffer à reflux lors d'une transformation ?",o:["pour refroidir le mélange","la température est un facteur cinétique","pour évaporer le produit","pour diluer les réactifs"],c:1,e:"On accélère la réaction (facteur cinétique) sans perte de matière grâce au réfrigérant."},
+  {cat:'chi',q:"Dans un réfrigérant à eau, l'eau doit entrer :",o:["par le haut","par le bas","par les deux côtés","ça n'a pas d'importance"],c:1,e:"Entrée <b>par le bas</b>, sortie par le haut : le réfrigérant se remplit complètement."},
+  {cat:'chi',q:"Oublier la pierre ponce dans un montage à reflux provoque :",o:["une surpression","une ébullition incontrôlée","une perte de couleur","rien de grave"],c:1,e:"La pierre ponce régule l'ébullition → sans elle, <b>ébullition incontrôlée</b>."},
+  {cat:'chi',q:"Boucher le haut du réfrigérant à reflux risque de provoquer :",o:["une explosion par surpression","un refroidissement","une dilution","une cristallisation"],c:0,e:"Le système doit rester ouvert : sinon <b>surpression / explosion</b>."},
+  {cat:'chi',q:"On choisit un solvant extracteur dans lequel l'espèce à extraire est :",o:["moins soluble","plus soluble","insoluble","miscible"],c:1,e:"Plus soluble dans le solvant extracteur, non miscible au solvant de départ, danger minimal."},
+  {cat:'chi',q:"On dégaze l'ampoule à décanter en visant :",o:["soi-même","l'examinateur","la fenêtre ou le mur","le sol"],c:2,e:"Toujours vers la <b>fenêtre ou le mur</b>, pour ne pas recevoir les vapeurs."},
+  {cat:'chi',q:"Si la densité d'un solvant organique est d < 1, la phase organique est :",o:["en haut","en bas","au milieu","dissoute"],c:0,e:"d &lt; 1 → phase organique <b>en haut</b>. Sinon en bas. On ne jette aucune phase avant la fin."},
+  {cat:'chi',q:"Pour séparer une espèce à l'état solide d'un liquide, on fait :",o:["une extraction liquide-liquide","une filtration Buchner","une distillation","une CCM"],c:1,e:"Solide → <b>filtration Buchner</b>. Liquide → extraction liquide-liquide."},
+  {cat:'chi',q:"Oublier d'humidifier le papier filtre dans un Buchner :",o:["casse le vide","laisse passer le solide sous le papier","brûle le papier","n'a aucun effet"],c:1,e:"Le papier humidifié plaque bien : sinon le <b>solide passe en dessous</b>."},
+  {cat:'chi',q:"La purification d'une espèce solide se fait par :",o:["distillation","recristallisation","extraction","séchage"],c:1,e:"<b>Recristallisation</b> pour un solide ; séchage + distillation pour un liquide."},
+  {cat:'chi',q:"Sur une CCM, une seule tache dans une colonne signifie :",o:["un mélange","un corps pur","une erreur de dépôt","deux espèces"],c:1,e:"Lecture verticale : 1 tache = <b>corps pur</b>, 2 taches = mélange."},
+  {cat:'chi',q:"Sur une CCM, deux taches alignées horizontalement indiquent :",o:["deux espèces différentes","la même espèce chimique","un solvant impur","une plaque défectueuse"],c:1,e:"Taches à la même hauteur = <b>même espèce chimique</b>."},
+  {cat:'chi',q:"En CCM, l'éluant doit être placé :",o:["au-dessus de la ligne de dépôt","au niveau exact de la ligne de dépôt","sous la ligne de dépôt","au front de solvant"],c:2,e:"L'éluant <b>sous</b> la ligne de dépôt, sinon les espèces se dissolvent directement dans la cuve."},
+  {cat:'chi',q:"Sur le banc Kofler, on pose le solide sur la partie froide et on le pousse :",o:["vers la partie chaude","vers le bord","au centre","vers le bas"],c:0,e:"Du froid <b>vers le chaud</b> ; la ligne solide/liquide donne la température de fusion."},
+  {cat:'chi',q:"Le dosage spectrophotométrique mesure :",o:["la conductivité","l'absorbance A","le pH","la masse"],c:1,e:"<b>Absorbance A</b> (sans unité), modélisée par la loi de <b>Beer-Lambert</b>."},
+  {cat:'chi',q:"On choisit la longueur d'onde de travail λ telle que :",o:["l'absorbance soit minimale","l'absorbance soit maximale (λ_max)","λ = 0","λ soit la plus grande"],c:1,e:"On prend <b>λ_max</b> (pic d'absorbance) pour la meilleure sensibilité."},
+  {cat:'chi',q:"Faire « le blanc » au spectrophotomètre, c'est :",o:["mesurer la solution la plus concentrée","calibrer avec le solvant seul","nettoyer la cuve","éteindre l'appareil"],c:1,e:"Cuve de <b>solvant seul</b> pour mettre l'absorbance à zéro (comme tarer une balance)."},
+  {cat:'chi',q:"Le dosage conductimétrique s'appuie sur la loi de :",o:["Beer-Lambert","Kohlrausch","Boyle-Mariotte","Archimède"],c:1,e:"La conductivité σ (mS/cm) est modélisée par la loi de <b>Kohlrausch</b>."},
+  // ---- PHYSIQUE ----
+  {cat:'phy',q:"Dans un circuit RC, le voltmètre se branche :",o:["en série avec la résistance","en dérivation aux bornes du condensateur","en série avec le générateur","aux bornes de la résistance"],c:1,e:"<b>En dérivation, aux bornes du condensateur</b> (attention au calibre)."},
+  {cat:'phy',q:"La constante de temps d'un circuit RC vaut :",o:["τ = R / C","τ = R × C","τ = C / R","τ = R + C"],c:1,e:"<b>τ = R × C</b> (en secondes si R en Ω et C en F)."},
+  {cat:'phy',q:"En charge, on lit τ sur la courbe à la valeur :",o:["0,37·E","0,50·E","0,63·E","E"],c:2,e:"Charge : u_C atteint <b>0,63·E</b> à t = τ. En décharge, c'est 0,37·E."},
+  {cat:'phy',q:"L'équation de décharge d'un condensateur est :",o:["u_C = E(1 − e^(−t/RC))","u_C = E·e^(−t/RC)","u_C = E·t/RC","u_C = E + e^(−t/RC)"],c:1,e:"Décharge : <b>u_C = E·e^(−t/RC)</b>. Charge : u_C = E(1 − e^(−t/RC))."},
+  {cat:'phy',q:"Pour simuler un objet à l'infini en optique, on place l'objet :",o:["au centre optique","au foyer objet de la lentille","au foyer image","à deux fois la focale"],c:1,e:"Objet au <b>foyer objet</b> → rayons parallèles en sortie = objet à l'infini."},
+  {cat:'phy',q:"Pour une lunette afocale, la distance objectif-oculaire vaut :",o:["f'_objectif − f'_oculaire","f'_objectif × f'_oculaire","f'_objectif + f'_oculaire","f'_oculaire / f'_objectif"],c:2,e:"<b>L = f'_objectif + f'_oculaire</b> : foyer image de l'objectif confondu avec foyer objet de l'oculaire."},
+  {cat:'phy',q:"En modélisant l'œil, l'écran (rétine) se place :",o:["au foyer objet du cristallin","au foyer image du cristallin","au centre du cristallin","à l'infini"],c:1,e:"Distance cristallin-rétine = focale : l'écran est au <b>foyer image</b> du cristallin."},
+  {cat:'phy',q:"Le niveau d'intensité sonore mesuré dépend :",o:["uniquement de la source","de la source et du récepteur","uniquement du récepteur","de la température"],c:1,e:"Il dépend de la <b>source et du récepteur</b> (et de la distance)."},
+  {cat:'phy',q:"En étudiant l'atténuation phonique d'un matériau, il ne faut surtout pas :",o:["changer le matériau","changer les positions émetteur/sonomètre","changer l'épaisseur du matériau","retirer le matériau"],c:1,e:"On ne change <b>jamais</b> les positions de l'émetteur et du sonomètre, seulement le matériau."},
+  {cat:'phy',q:"Pour l'effet Doppler, sur l'analyse spectrale on relève :",o:["le dernier pic","la fréquence du premier pic","l'amplitude max","la durée du signal"],c:1,e:"On prend la <b>fréquence du premier pic</b> sur chaque portion (rapprochement / éloignement)."},
+  {cat:'phy',q:"La loi de Boyle-Mariotte s'écrit :",o:["p / V = constante","p × V = constante","p + V = constante","p = V"],c:1,e:"<b>p × V = constante</b> (à température fixe). On trace p = f(1/V) → droite."},
+  {cat:'phy',q:"La poussée d'Archimède se calcule par :",o:["F_A = P + P'","F_A = P − P'","F_A = P × P'","F_A = P' − P"],c:1,e:"<b>F_A = P − P'</b> : poids moins poids apparent (objet immergé sans toucher les parois)."},
+  {cat:'phy',q:"Pour un débit volumique, le volume doit être exprimé en :",o:["L","mL","m³","cm²"],c:2,e:"Attention aux unités : <b>volume en m³</b> pour le débit en m³/s."},
+  {cat:'phy',q:"La vitesse limite d'une bille dans un fluide visqueux se calcule par :",o:["v = d × Δt","v = d / Δt","v = Δt / d","v = d + Δt"],c:1,e:"<b>v = d / Δt</b>, mesurée entre deux repères où la vitesse est constante."},
+  {cat:'phy',q:"Pour mesurer la vitesse limite, on lâche la bille :",o:["avec une vitesse initiale","sans vitesse initiale","en la jetant","par le bas"],c:1,e:"<b>Sans vitesse initiale</b> ; on chronomètre entre deux repères (le 1ᵉʳ à 5-10 cm du haut)."},
+  {cat:'phy',q:"En calorimétrie, on introduit le corps chaud/froid :",o:["lentement","rapidement","après refroidissement","en plusieurs fois"],c:1,e:"<b>Rapidement</b>, pour limiter les échanges de chaleur avec l'air ambiant, puis on referme."},
+  {cat:'phy',q:"Un calorimètre comporte notamment :",o:["une burette et une pipette","un couvercle, un agitateur et un thermomètre","un spectrophotomètre","un pont salin"],c:1,e:"Enceinte isolante + <b>couvercle + agitateur + thermomètre</b>."}
+];
+
+/* ============================ ÉTAT ============================ */
+let cat='all', deck=[], idx=0, flipped=false;
+let qDeck=[], qPos=0, qScore=0, answered=false;
+
+/* ============================ FLASHCARDS ============================ */
+function buildDeck(){
+  deck = CARDS.filter(c=>cat==='all'||c.cat===cat);
+  idx=0; flipped=false;
+  renderCard();
+}
+function renderCard(){
+  const c=deck[idx];
+  document.getElementById('cpos').textContent=idx+1;
+  document.getElementById('ctot').textContent=deck.length;
+  document.getElementById('ctheme').textContent=c.theme;
+  const tag = c.cat==='chi'
+    ? "<span class='dot c-chi'>Chimie</span>"
+    : "<span class='dot c-phy'>Physique</span>";
+  const card=document.getElementById('card');
+  card.classList.remove('flipped');
+  flipped=false;
+  card.innerHTML=`
+    <div class="face front">
+      <div class="tagline">${tag}<span>${c.theme}</span></div>
+      <div class="q-text">${c.q}</div>
+      <div class="flip-hint">👆 Touche pour voir la réponse</div>
+    </div>
+    <div class="face back">
+      <div class="tagline">${tag}<span>Réponse</span></div>
+      <div class="a-text">${c.a}${c.f?`<div class="formula">${c.f}</div>`:''}</div>
+      <div class="flip-hint">↩︎ Touche pour revenir</div>
+    </div>`;
+  document.getElementById('prev').disabled = idx===0;
+  document.getElementById('next').disabled = idx===deck.length-1;
+}
+function flip(){flipped=!flipped;document.getElementById('card').classList.toggle('flipped',flipped);}
+function nextCard(){if(idx<deck.length-1){idx++;renderCard();}}
+function prevCard(){if(idx>0){idx--;renderCard();}}
+function shuffleCards(){
+  for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+  idx=0;renderCard();
+}
+
+/* ============================ QUIZ ============================ */
+function startQuiz(){
+  qDeck = QUIZ.filter(q=>cat==='all'||q.cat===cat);
+  for(let i=qDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qDeck[i],qDeck[j]]=[qDeck[j],qDeck[i]];}
+  qPos=0;qScore=0;answered=false;
+  document.getElementById('qsc').textContent=0;
+  renderQuiz();
+}
+function renderQuiz(){
+  if(qPos>=qDeck.length){renderResult();return;}
+  answered=false;
+  const item=qDeck[qPos];
+  document.getElementById('qpos').textContent=qPos+1;
+  document.getElementById('qtot').textContent=qDeck.length;
+  document.getElementById('qbar').style.width=(qPos/qDeck.length*100)+'%';
+  const tag = item.cat==='chi'
+    ? "<span class='dot c-chi'>Chimie</span>"
+    : "<span class='dot c-phy'>Physique</span>";
+  const body=document.getElementById('quiz-body');
+  body.innerHTML=`<div class="qcard">
+    <div class="tagline">${tag}</div>
+    <div class="quiz-q">${item.q}</div>
+    <div id="opts"></div>
+    <div class="explain" id="explain"></div>
+    <div class="qfoot" id="qfoot" style="display:none">
+      <span class="qscore">Score <b>${qScore}</b> / ${qDeck.length}</span>
+      <button class="primary" onclick="nextQuiz()">${qPos===qDeck.length-1?'Voir le score →':'Suivant →'}</button>
+    </div>
+  </div>`;
+  const opts=document.getElementById('opts');
+  item.o.forEach((txt,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML=`<span>${txt}</span>`;
+    b.onclick=()=>answer(i,item,b);
+    opts.appendChild(b);
+  });
+}
+function answer(i,item,btn){
+  if(answered)return; answered=true;
+  const btns=document.querySelectorAll('.opt');
+  btns.forEach((b,j)=>{
+    b.disabled=true;
+    if(j===item.c){b.classList.add('correct');b.innerHTML+="<span class='mk'>✓</span>";}
+    if(j===i&&i!==item.c){b.classList.add('wrong');b.innerHTML+="<span class='mk'>✕</span>";}
+  });
+  if(i===item.c){qScore++;document.getElementById('qsc').textContent=qScore;}
+  const ex=document.getElementById('explain');
+  ex.innerHTML=item.e;ex.classList.add('show');
+  document.getElementById('qfoot').style.display='flex';
+  document.querySelector('.qfoot .qscore').innerHTML=`Score <b>${qScore}</b> / ${qDeck.length}`;
+}
+function nextQuiz(){qPos++;renderQuiz();}
+function renderResult(){
+  document.getElementById('qbar').style.width='100%';
+  const pct=Math.round(qScore/qDeck.length*100);
+  let titre,msg;
+  if(pct>=85){titre="Au top 🔥";msg="Tu maîtrises tes protocoles. Tu peux entrer dans la salle d'ECE serein.";}
+  else if(pct>=60){titre="Bien joué 👍";msg="Solide. Repasse les flashcards des thèmes où tu as buté et tu seras prêt.";}
+  else if(pct>=40){titre="Ça vient 💪";msg="Encore quelques tours de flashcards sur les points faibles et ce sera bon.";}
+  else{titre="On reprend 📚";msg="Refais un passage complet en flashcards, puis relance le quiz. Tu vas progresser vite.";}
+  document.getElementById('quiz-body').innerHTML=`<div class="result">
+    <div class="big">${pct}%</div>
+    <div class="lbl"><b>${qScore}</b> bonnes réponses sur ${qDeck.length}</div>
+    <h2>${titre}</h2>
+    <p>${msg}</p>
+    <button class="primary" onclick="startQuiz()">↻ Recommencer le quiz</button>
+  </div>`;
+}
+
+/* ============================ TABS & FILTRES ============================ */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    const cards=t.dataset.mode==='cards';
+    document.getElementById('cards-view').style.display=cards?'block':'none';
+    document.getElementById('quiz-view').style.display=cards?'none':'block';
+    if(!cards) startQuiz();
+  };
+});
+document.querySelectorAll('.chip').forEach(c=>{
+  c.onclick=()=>{
+    document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    cat=c.dataset.cat;
+    buildDeck();
+    if(document.getElementById('quiz-view').style.display!=='none') startQuiz();
+  };
+});
+
+/* INIT */
+buildDeck();
+</script>
+</body>
+</html>
